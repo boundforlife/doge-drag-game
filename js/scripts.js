@@ -1,10 +1,8 @@
 $(function () {
 
-    console.log("document is ready!");
+    console.log("Document is ready!");
 
-    //
-    // 1. MAKE DOGE DRAGGABLE
-    //
+    // 1. Make Doge draggable
 
     $("#doge-meme-pic").draggable({
 
@@ -12,67 +10,61 @@ $(function () {
 
         scroll: false,
 
-        drag: function () {
-            calculateWow(); // live scoring as user drags
+        drag: function (event, ui) {
+            calculateWow(ui.position);
         },
 
-        stop: function () {
-            calculateWow(); // final update
+        stop: function (event, ui) {
+            calculateWow(ui.position);
         }
 
     });
 
-    //
-    // 2. DOGE SCORE CALCULATION
-    //
+    // 2. Calculate the score based on Doge's position
 
-    function calculateWow() {
+    function calculateWow(pos) {
 
-        var pos = $("#doge-meme-pic").position();
+        // Calculate the maximum available movement
 
-        // score value based on doge position
+        var maxTop =
+            $("#containment-wrapper").innerHeight() -
+            $("#doge-meme-pic").outerHeight();
 
-        var score = Math.floor(pos.top + pos.left);
+        var maxLeft =
+            $("#containment-wrapper").innerWidth() -
+            $("#doge-meme-pic").outerWidth();
 
-        // update text output box (legacy behavior)
+        // Calculate a score between 0 and 1000
 
-        if (score < 500) {
+        var maxDistance = Math.max(maxTop + maxLeft, 1);
 
-            $("#wow-output").html(
-                '<h2>not much wow (' + score + ')</h2>'
-            );
+        var score = Math.floor(
+            ((pos.top + pos.left) / maxDistance) * 1000
+        );
 
-        } else {
+        score = Math.max(0, Math.min(score, 1000));
 
-            $("#wow-output").html(
-                '<h2>so much wow (' + score + ')!!</h2>'
-            );
-
-        }
-
-        //
-        // NEW GAME UI UPDATES
-        //
-
-        // Score text
+        // 3. Update the score display
 
         $("#score-display").text(score);
 
-        // Progress bar (max 1000)
+        // 4. Update the progress bar
 
-        var percent = Math.min((score / 1000) * 100, 100);
+        var percent = (score / 1000) * 100;
 
-        $("#score-progress").css("width", percent + "%");
+        $("#score-progress").css(
+            "width",
+            percent + "%"
+        );
 
-        // Status message
+        $("#score-progress").attr(
+            "aria-valuenow",
+            percent
+        );
 
-        if (score < 0) {
+        // 5. Update the status message
 
-            $("#status-message").text(
-                "Doge is confused... HOW DID YOU DO DIS"
-            );
-
-        } else if (score < 300) {
+        if (score < 300) {
 
             $("#status-message").text(
                 "Doge is warming up..."

@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Doge Drag Game</title>
 
-    <!-- Bootstrap -->
+    <!-- Bootstrap CSS -->
     <link rel="stylesheet"
         href="https://cdn.jsdelivr.net/npm/bootstrap@4.3.1/dist/css/bootstrap.min.css"
         integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T"
@@ -18,42 +18,52 @@
 
 <body>
 
+    <!-- Navigation bar -->
     <header>
+
         <nav class="navbar navbar-expand-sm bg-dark navbar-dark">
+
             <a class="navbar-brand" href="#">Doge Drag Game</a>
+
+            <span class="badge badge-warning ml-auto">
+                CIS207 Final Project
+            </span>
+
         </nav>
+
     </header>
 
-    <div class="container mt-4">
+    <!-- Main game content -->
+    <main class="container mt-4">
 
         <h1 class="text-center mb-4">
-            ✨ Drag the Doge to Earn Points! ✨
+            Drag the Doge to Earn Points!
         </h1>
 
         <p class="text-center lead">
-            Move the Doge around the play area to increase your score.
+            Move Doge around the play area to increase your score.
             <br>
-            Different zones may give <strong>more points</strong>
+            Try reaching the bottom-right corner to achieve maximum wow!
         </p>
 
         <div class="row mt-4">
 
-            <!-- Game Area -->
-            <div class="col-xl-8 mb-4">
+            <!-- Game area -->
+            <div class="col-lg-8 mb-4">
 
                 <div id="containment-wrapper">
 
                     <img id="doge-meme-pic"
-                        style="height: 100px; width:auto;"
+                        style="height: 100px; width: auto;"
                         src="images/doge.png"
-                        alt="Doge meme">
+                        alt="Draggable Doge meme">
 
                 </div>
 
             </div>
 
-            <!-- Score Panel -->
-            <div class="col-sm-4">
+            <!-- Score panel -->
+            <div class="col-lg-4 mb-4">
 
                 <div class="score-box">
 
@@ -69,13 +79,18 @@
                     <div class="progress mb-3">
 
                         <div id="score-progress"
-                            class="progress-bar"
+                            class="progress-bar bg-warning progress-bar-striped"
                             role="progressbar"
+                            aria-label="Score progress"
+                            aria-valuenow="0"
+                            aria-valuemin="0"
+                            aria-valuemax="100"
                             style="width: 0%;">
                         </div>
 
                     </div>
 
+                    <!-- Current game status -->
                     <div class="alert alert-info mt-3"
                         id="status-message">
 
@@ -84,8 +99,8 @@
                     </div>
 
                     <p class="small text-muted mt-4">
-                        Tip: Try dragging Doge near the edges.
-                        Something special might happen...
+                        Tip: Moving Doge farther down and to the right
+                        will increase your score.
                     </p>
 
                 </div>
@@ -94,9 +109,18 @@
 
         </div>
 
-    </div>
+    </main>
 
-    <!-- Bootstrap JS -->
+    <!-- Site footer -->
+    <footer class="bg-dark text-white text-center p-3 mt-4">
+
+        <p class="mb-0">
+            Created by Micah Walley | CIS207
+        </p>
+
+    </footer>
+
+    <!-- Bootstrap JavaScript -->
     <script
         src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.0/dist/js/bootstrap.bundle.min.js"
         integrity="sha384-U1DAWAznBHeqEIlVSCgzq+c9gqGAJn5c/t99JyeKa9xxaYpSvHU5awsuZVVFIhvj"
@@ -117,7 +141,7 @@
         crossorigin="anonymous">
     </script>
 
-    <!-- Custom Script -->
+    <!-- Custom JavaScript -->
     <script src="js/scripts.js"></script>
 
 </body>
